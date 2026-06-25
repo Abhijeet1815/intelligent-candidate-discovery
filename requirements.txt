@@ -1,0 +1,8 @@
+# Intelligent Candidate Discovery & Ranking Pipeline
+# No external ML framework dependencies — pure Python approach
+# This keeps the solution lightweight, fast, and within compute constraints
+
+# Standard library for ranking pipeline (Python 3.8+)
+# Web app dependencies for sandbox deployment
+streamlit>=1.20.0
+pandas>=1.5.0

@@ -1,0 +1,71 @@
+# Redrob Hackathon — Submission Metadata
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "Ferb_AI"
+
+primary_contact:
+  name: "Abhijeet Sharma"
+  email: "abhijeet.rajendra18@gmail.com"
+  phone: "+91 7340267979"
+
+team_members:
+  - name: "Abhijeet Sharma"
+    email: "abhijeet.rajendra18@gmail.com"
+    role: "ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/Abhijeet1815/intelligent-candidate-discovery"
+
+sandbox_link: "https://intelligent-candidate-discovery-hdyey4fes6eeseqkglqr6j.streamlit.app/"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Machine (macOS)"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.8+"
+  os: "macOS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+  - "Gemini"
+
+ai_usage_summary: |
+  Used Gemini for code review, architecture planning, and generating the rule-based logic.
+  No candidate data was fed to any LLM during the ranking process.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Multi-stage rule-based ranker. Stage 1 applies hard filters (title relevance, experience). 
+  Stage 2 computes 6 independent feature scores (title fit, trust-weighted skills, 
+  career quality, experience depth, location, education). Stage 3 flags honeypots 
+  using impossible-profile detection. Stage 4 applies a behavioral multiplier 
+  (from redrob_signals) to final scores. Reasoning is strictly fact-grounded from 
+  candidate profiles. Process runs in under 3 minutes on CPU with ~4GB RAM.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

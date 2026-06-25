@@ -1,0 +1,14 @@
+# Ignore large datasets and data folders
+[PUB]*
+*.jsonl
+!sample_candidates.jsonl
+*.csv
+*.xlsx
+*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Mac system files
+.DS_Store
